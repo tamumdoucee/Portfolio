@@ -502,6 +502,30 @@ footer{background:var(--s1);border-top:1px solid var(--b1);padding:24px 40px;dis
         </div>
       </div>
 
+      <div class="pc feat rev" style="transition-delay:.24s">
+        <div class="pc-vis">
+          <canvas class="mc" data-col="#F5A623" data-col2="#FCD34D" data-bg="rgba(20,14,4,.07)"></canvas>
+          <div class="pc-vis-code">const snapshot = simulate(fleet, now) // ETA, retards, alertes en temps réel</div>
+        </div>
+        <div class="pc-bar">
+          <div class="pc-dot"></div><div class="pc-dot"></div><div class="pc-dot"></div>
+          <span class="pc-fname">ovid.creatiq.ca</span>
+          <span class="pc-badge live" data-i="p4_b">PILOTE</span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Ovid</div>
+          <div class="pc-tagline" data-i="p4_t">Visibilité en temps réel des opérations de livraison du dernier kilomètre — carte 3D de la flotte, ETA et alertes. Version web + version Windows sur site pour les grandes entreprises.</div>
+          <div class="pc-chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+            <span class="chip">React Three Fiber</span><span class="chip">.NET 8</span><span class="chip">WPF</span><span class="chip">WebSockets</span>
+          </div>
+        </div>
+        <div class="pc-foot">
+          <a href="https://ovid.creatiq.ca" class="pc-link" target="_blank" rel="noopener noreferrer" data-i="p4_l">→ voir le système ↗</a>
+          <span class="pc-hint" data-i="pc_click">cliquer pour détails</span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -640,6 +664,7 @@ const T={
     p2_t:'Site vitrine avec animations avancées et identité de marque — motion design, transitions fluides, déployé sur Vercel.',
     p3_t:'Portfolio créatif avec rendu 3D, particules et animations — vanilla JS pur, zéro librairie UI, Canvas & WebGL.',
     see_demo:'→ voir le portfolio ↗',pc_click:'cliquer pour détails',
+    p4_b:'PILOTE',p4_l:'→ voir le système ↗',p4_t:'Visibilité en temps réel des opérations de livraison du dernier kilomètre — carte 3D de la flotte, ETA et alertes. Version web + version Windows sur site pour les grandes entreprises.',
     c_av:'Disponible — Montréal / Remote',c_btn:'→ m\'envoyer un courriel',
     ex1_r:'Fondateur & Ingénieur Solo',ex2_r:'Développeur Full-Stack',
     ex2_o:'Projets freelance · Web & IA',
@@ -656,6 +681,7 @@ const T={
     p2_t:'Marketing site with advanced animations and brand identity — motion design, smooth transitions, deployed on Vercel.',
     p3_t:'Creative portfolio with 3D rendering, particles and animations — pure vanilla JS, zero UI library, Canvas & WebGL.',
     see_demo:'→ view portfolio ↗',pc_click:'click for details',
+    p4_b:'PILOT',p4_l:'→ view the system ↗',p4_t:'Real-time visibility into last-mile delivery operations — 3D fleet map, ETAs and alerts. Web version + on-premise Windows version for large enterprises.',
     c_av:'Available — Montréal / Remote',c_btn:'→ send me an email',
     ex1_r:'Founder & Solo Engineer',ex2_r:'Full-Stack Developer',
     ex2_o:'Freelance projects · Web & AI development',
@@ -909,6 +935,19 @@ const PROJECTS={
       en:[{label:'Framework',items:['Next.js 14 (App Router)','TypeScript','React 18']},{label:'Styling & Animation',items:['Tailwind CSS','Framer Motion','CSS custom properties','GSAP']},{label:'Infrastructure',items:['Vercel (Edge Network)','GitHub Actions','next/image optimization']},{label:'Languages',items:['TypeScript','CSS','HTML']}]
     }
   },
+  'ovid.creatiq.ca':{
+    name:'Ovid',status:'PILOTE',url:'https://ovid.creatiq.ca',
+    urlLabel:{fr:'→ voir le système ↗',en:'→ view the system ↗'},
+    tagline:{fr:'Visibilité en temps réel des opérations de livraison du dernier kilomètre',en:'Real-time visibility into last-mile delivery operations'},
+    description:{
+      fr:"Tableau de bord opérationnel pour transporteurs et entreprises de livraison : carte 3D de la flotte, suivi des livraisons, ETA, retards et alertes en temps réel, à partir d'un moteur de simulation déterministe. Deux versions : web, et une application Windows sur site (.NET 8 / WPF) pour les entreprises qui ne veulent aucune donnée dans le nuage.",
+      en:"Operations dashboard for carriers and delivery companies: 3D fleet map, delivery tracking, ETAs, delays and real-time alerts, driven by a deterministic simulation engine. Two versions: web, and an on-premise Windows app (.NET 8 / WPF) for companies that want no data in the cloud."
+    },
+    categories:{
+      fr:[{label:'Web',items:['Next.js 16 (App Router)','React 19','TypeScript','React Three Fiber (3D)']},{label:'Entreprise (sur site)',items:['.NET 8','WPF','ASP.NET Core','WebSockets']},{label:'Moteur',items:['Simulation déterministe','Affectation des livraisons','Tests de parité web ↔ .NET']}],
+      en:[{label:'Web',items:['Next.js 16 (App Router)','React 19','TypeScript','React Three Fiber (3D)']},{label:'Enterprise (on-premise)',items:['.NET 8','WPF','ASP.NET Core','WebSockets']},{label:'Engine',items:['Deterministic simulation','Delivery assignment','Web ↔ .NET parity tests']}]
+    }
+  },
   'portfolio-minecraft.html':{
     name:'Portfolio Minecraft',status:'LIVE',url:'https://tamumdoucee.github.io/portfolio-minecraft/',
     urlLabel:{fr:'→ voir le portfolio ↗',en:'→ view portfolio ↗'},
@@ -926,7 +965,7 @@ const PROJECTS={
 
 // Modal
 const mo=document.createElement('div');mo.id='proj-modal';
-mo.innerHTML=`<div id="proj-modal-box"><div id="proj-modal-bar"><div style="display:flex;gap:5px;align-items:center"><span id="proj-modal-close" style="width:11px;height:11px;border-radius:50%;background:#F87171;cursor:pointer;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#FBBF24;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#34D399;display:block"></span></div><span id="proj-modal-fname"></span><span class="pc-badge live">LIVE</span></div><div id="proj-modal-content"></div></div>`;
+mo.innerHTML=`<div id="proj-modal-box"><div id="proj-modal-bar"><div style="display:flex;gap:5px;align-items:center"><span id="proj-modal-close" style="width:11px;height:11px;border-radius:50%;background:#F87171;cursor:pointer;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#FBBF24;display:block"></span><span style="width:11px;height:11px;border-radius:50%;background:#34D399;display:block"></span></div><span id="proj-modal-fname"></span><span class="pc-badge live" id="proj-modal-badge">LIVE</span></div><div id="proj-modal-content"></div></div>`;
 document.body.appendChild(mo);
 const ms=document.createElement('style');
 ms.textContent=`
@@ -958,6 +997,7 @@ function openModal(key){
   const desc=typeof p.description==='object'?p.description[lang]:p.description;
   const urlLbl=p.urlLabel?(typeof p.urlLabel==='object'?p.urlLabel[lang]:p.urlLabel):(lang==='fr'?'→ voir le projet ↗':'→ view project ↗');
   document.getElementById('proj-modal-fname').textContent=p.name;
+  document.getElementById('proj-modal-badge').textContent=p.status==='PILOTE'&&lang!=='fr'?'PILOT':p.status;
   document.getElementById('proj-modal-content').innerHTML=`
     <div class="pm-name">${p.name}</div>
     <div class="pm-tagline">${tl}</div>
